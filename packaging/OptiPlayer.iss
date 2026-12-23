@@ -2,7 +2,7 @@
 ; Build: ISCC.exe packaging\OptiPlayer.iss
 
 #define AppName "OptiPlayer"
-#define AppVersion "1.3.1"
+#define AppVersion "1.3.2"
 #define AppPublisher "OptiPlayer"
 #define AppExeName "OptiPlayer.exe"
 #define AppId "{{7E2C4A18-5B93-4F6D-9C21-8A4E0D7B3F52}"
