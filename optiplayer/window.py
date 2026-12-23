@@ -10,7 +10,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt, QTimer, QUrl
-from PySide6.QtGui import QGuiApplication, QKeyEvent
+from PySide6.QtGui import QGuiApplication, QKeyEvent, QScreen
 from PySide6.QtMultimedia import QAudioOutput, QMediaDevices, QMediaMetaData, QMediaPlayer
 from PySide6.QtWidgets import (
     QApplication,
@@ -1533,15 +1533,34 @@ class PlayerWindow(QMainWindow):
         self.surface.show_toast("История просмотра очищена", timeout=1600)
 
     # --------------------------------------------------------------- menus
+    @staticmethod
+    def _screen_at(point: QPoint) -> QScreen | None:
+        """QScreen.at() отсутствует в PySide6 — ищем экран перебором."""
+        for screen in QGuiApplication.screens():
+            if screen.geometry().contains(point):
+                return screen
+        return QGuiApplication.screenAt(point) or QGuiApplication.primaryScreen()
+
     def _run_menu(self, menu, anchor: QWidget) -> None:
         point = anchor.mapToGlobal(QPoint(anchor.width() // 2, anchor.height() + 4))
         point.setX(max(8, point.x() - menu.sizeHint().width() // 2))
-        self._exec_menu(menu, point)
+        self._exec_menu(menu, point, anchor=anchor)
 
-    def _exec_menu(self, menu, position: QPoint) -> None:
+    def _exec_menu(self, menu, position: QPoint, anchor: QWidget | None = None) -> None:
         self._show_chrome()
         self._restore_cursor()
         prepare_menu(menu)
+        if anchor is not None:
+            # Menu.exec() позиционирует окно по глобальным координатам и
+            # может открыть его на чужом мониторе. Приводим точку к экрану,
+            # на котором реально стоит плеер.
+            window_geo = anchor.window().frameGeometry()
+            screen = self._screen_at(window_geo.center())
+            if screen is not None and screen.geometry() != QGuiApplication.primaryScreen().geometry():
+                geo = screen.geometry()
+                x = min(max(position.x(), geo.left() + 8), geo.right() - menu.sizeHint().width() - 8)
+                y = min(max(position.y(), geo.top() + 8), geo.bottom() - menu.sizeHint().height() - 8)
+                position = QPoint(x, y)
         self._menu_open = True
         try:
             menu.exec(position)
