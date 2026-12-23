@@ -18,12 +18,12 @@ VSVersionInfo(
         '040904B0',
         [StringStruct('CompanyName', 'OptiPlayer'),
          StringStruct('FileDescription', 'OptiPlayer — быстрый видеоплеер'),
-         StringStruct('FileVersion', '1.0.1'),
+         StringStruct('FileVersion', '1.3.1'),
          StringStruct('InternalName', 'OptiPlayer'),
          StringStruct('LegalCopyright', 'OptiPlayer'),
          StringStruct('OriginalFilename', 'OptiPlayer.exe'),
          StringStruct('ProductName', 'OptiPlayer'),
-         StringStruct('ProductVersion', '1.0.1')])
+         StringStruct('ProductVersion', '1.3.1')])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
