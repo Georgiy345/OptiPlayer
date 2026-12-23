@@ -235,7 +235,6 @@ class PlayerWindow(QMainWindow):
         dock.seek.seekCommitted.connect(self._scrub_committed)
         dock.seek.wheelStep.connect(self._seek_from_wheel)
 
-        surface.center.clicked.connect(self.toggle_play)
         surface.videoClicked.connect(self.toggle_play)
         surface.videoDoubleClicked.connect(self.toggle_fullscreen)
         surface.videoMiddleClicked.connect(self.toggle_fullscreen)

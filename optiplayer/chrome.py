@@ -20,7 +20,6 @@ from . import theme
 from .utils import format_time
 from .widgets import (
     CaptionButton,
-    CenterPlayButton,
     DropOverlay,
     IconButton,
     LogoWidget,
@@ -487,7 +486,6 @@ class VideoSurface(QWidget):
 
         self.start_page = StartPage(self)
         self.spinner = Spinner(self)
-        self.center = CenterPlayButton(self)
         self.subtitles = SubtitleLabel(self)
         self.controls = ControlDock(self)
         self.top_bar = FullscreenTopBar(self)
@@ -495,7 +493,6 @@ class VideoSurface(QWidget):
         self.drop_overlay = DropOverlay(self)
 
         self.controls.hide()
-        self.center.hide()
         self.spinner.hide()
         self.top_bar.hide()
         self.drop_overlay.hide()
@@ -585,9 +582,6 @@ class VideoSurface(QWidget):
         self.spinner.setGeometry((width - self.spinner.width()) // 2,
                                  (height - self.spinner.height()) // 2,
                                  self.spinner.width(), self.spinner.height())
-        self.center.setGeometry((width - self.center.width()) // 2,
-                                (height - self.center.height()) // 2,
-                                self.center.width(), self.center.height())
 
         margin = 20 if self._fullscreen else 14
         dock_width = max(320, width - margin * 2)
@@ -637,7 +631,6 @@ class VideoSurface(QWidget):
         if visible:
             self.start_page.raise_()
             self.controls.hide()
-            self.center.hide()
             self.top_bar.hide()
             self.spinner.hide()
         else:
@@ -649,12 +642,9 @@ class VideoSurface(QWidget):
             self.spinner.raise_()
 
     def set_center_visible(self, visible: bool, ended: bool = False) -> None:
-        if visible:
-            self.center.set_icon("replay" if ended else "play")
-            self.center.show()
-            self.center.raise_()
-        else:
-            self.center.hide()
+        # Центральный кружок play/pause убран по просьбе пользователя:
+        # остаётся только вызов ради совместимости — виджет больше не рисуется.
+        return
 
     def set_subtitle_text(self, text: str) -> None:
         text = (text or "").strip()
